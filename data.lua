@@ -64,16 +64,45 @@ local VNM_ENTRIES = {
 
 local function parse_aliases(filepath)
     local entries = {}
+    local seen = {}
     local f = io.open(filepath, 'r')
     if not f then return entries end
     for line in f:lines() do
         local alias = line:match('alias="([^"]+)"')
-        if alias then
+        if alias and not seen[alias] then
+            seen[alias] = true
             table.insert(entries, alias)
         end
     end
     f:close()
     return entries
+end
+
+local function parse_bitflags(filepath, cmd, map)
+    local f = io.open(filepath, 'r')
+    if not f then return end
+    for line in f:lines() do
+        local alias  = line:match('alias="([^"]+)"')
+        local bf_str = line:match('bitflag="([^"]+)"')
+        if alias then
+            map[cmd .. ':' .. alias] = tonumber(bf_str) or 0x8000
+        end
+    end
+    f:close()
+end
+
+-- Returns true/false if game data is available, nil if player memory is inaccessible.
+local function check_game_known(bf)
+    if bit.band(bf, 0x8000) ~= 0 then return true end
+    local player = AshitaCore:GetMemoryManager():GetPlayer()
+    if not player then return nil end
+    local masks = player:GetHomepointMasks()
+    if not masks then return nil end
+    local idx      = bit.band(bf, 0x3FFF)
+    local raw      = masks[bit.rshift(idx, 3)]
+    local byte_val = type(raw) == 'string' and string.byte(raw) or raw
+    local is_set   = bit.band(byte_val, bit.lshift(1, bit.band(idx, 7))) ~= 0
+    return bit.band(bf, 0x4000) ~= 0 and not is_set or is_set
 end
 
 local function settings_dir()
@@ -98,12 +127,21 @@ function data.load()
 
     data.vnm_entries = VNM_ENTRIES
 
+    data.bitflag_map = {}
+    for _, cat in ipairs(CATEGORIES) do
+        if cat.cmd == 'hp' or cat.cmd == 'sg' then
+            parse_bitflags(base .. cat.file, cat.cmd, data.bitflag_map)
+        end
+    end
+
     data.favorites         = {}
     data.known             = {}
+    data.history           = {}
     data.dual_box_enabled  = false
     data.second_char_name  = ''
+    data.sort_mode         = 'level'
     data.tab_vis           = {
-        favorites=true, sg=true, uc=true,
+        hp=true, favorites=true, sg=true, uc=true,
         ep=true, rp=true, misc=true, vnm=true,
     }
 
@@ -115,6 +153,7 @@ function data.load()
             if ok and type(result) == 'table' then
                 data.favorites        = type(result.favorites)        == 'table'   and result.favorites        or {}
                 data.known            = type(result.known)            == 'table'   and result.known            or {}
+                data.history          = type(result.history)          == 'table'   and result.history          or {}
                 data.dual_box_enabled = type(result.dual_box_enabled) == 'boolean' and result.dual_box_enabled or false
                 data.second_char_name = type(result.second_char_name) == 'string'  and result.second_char_name or ''
                 if type(result.tab_vis) == 'table' then
@@ -123,6 +162,9 @@ function data.load()
                             data.tab_vis[k] = v
                         end
                     end
+                end
+                if result.sort_mode == 'level' or result.sort_mode == 'alpha' then
+                    data.sort_mode = result.sort_mode
                 end
             end
         end
@@ -151,6 +193,12 @@ function data.save_settings()
         f:write(('        [%q] = %s,\n'):format(k, tostring(v)))
     end
     f:write('    },\n')
+    f:write(('    sort_mode = %q,\n'):format(data.sort_mode))
+    f:write('    history = {\n')
+    for _, entry in ipairs(data.history) do
+        f:write(('        { cmd = %q, alias = %q },\n'):format(entry.cmd, entry.alias))
+    end
+    f:write('    },\n')
     f:write('}\n')
     f:close()
 end
@@ -170,12 +218,33 @@ function data.toggle_favorite(cmd, alias)
 end
 
 function data.is_known(cmd, alias)
+    -- Game data is additive: if the bit is set, trust it; otherwise fall through to manual.
+    if cmd == 'hp' or cmd == 'sg' then
+        local bf = data.bitflag_map[cmd .. ':' .. alias]
+        if bf ~= nil and check_game_known(bf) == true then return true end
+    end
     return data.known[key(cmd, alias)] == true
 end
 
 function data.toggle_known(cmd, alias)
     local k = key(cmd, alias)
     data.known[k] = data.known[k] and nil or true
+    data.save_settings()
+end
+
+local HISTORY_MAX = 20
+
+function data.add_to_history(cmd, alias)
+    for i, entry in ipairs(data.history) do
+        if entry.cmd == cmd and entry.alias == alias then
+            table.remove(data.history, i)
+            break
+        end
+    end
+    table.insert(data.history, 1, { cmd = cmd, alias = alias })
+    if #data.history > HISTORY_MAX then
+        table.remove(data.history)
+    end
     data.save_settings()
 end
 

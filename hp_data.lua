@@ -3,38 +3,38 @@
 return {
     { area = "San d'Oria", zones = {
         { name = "Southern San d'Oria", alias = "Southern San d'Oria", points = {
-            "HP #1 (E). G-10",
-            "HP #2 (A). J-9",
-            "HP #3 (M). M-5",
+            "HP #1 (Exit). G-10",
+            "HP #2 (AH). J-9",
+            "HP #3 (Mog). M-5",
             "HP #4. E-8",
         }},
         { name = "Northern San d'Oria", alias = "Northern San d'Oria", points = {
-            "HP #1 (E). E-8",
+            "HP #1 (Exit). E-8",
             "HP #2. J-7",
-            "HP #3 (M). K-9",
+            "HP #3 (Mog). K-9",
             "HP #4. F-5",
         }},
         { name = "Port San d'Oria", alias = "Port San d'Oria", points = {
             "HP #1. G-9",
-            "HP #2 (M). J-9",
-            "HP #3 (A). H-10",
+            "HP #2 (Mog). J-9",
+            "HP #3 (AH). H-10",
         }},
     }},
     { area = "Bastok", zones = {
         { name = "Bastok Mines", alias = "Bastok Mines", points = {
-            "HP #1 (A). I-8",
-            "HP #2 (M). K-8",
+            "HP #1 (AH). I-8",
+            "HP #2 (Mog). K-8",
             "HP #3. K-7",
         }},
         { name = "Bastok Markets", alias = "Bastok Markets", points = {
-            "HP #1 (E). F-9",
-            "HP #2 (A). E-7",
-            "HP #3 (M). I-6",
+            "HP #1 (Exit). F-9",
+            "HP #2 (AH). E-7",
+            "HP #3 (Mog). I-6",
             "HP #4. I-8",
         }},
         { name = "Port Bastok", alias = "Port Bastok", points = {
-            "HP #1 (E). J-7",
-            "HP #2 (M). J-13",
+            "HP #1 (Exit). J-7",
+            "HP #2 (Mog). J-13",
             "HP #3. E-6",
         }},
         { name = "Metalworks", alias = "Metalworks", points = {
@@ -44,47 +44,47 @@ return {
     }},
     { area = "Windurst", zones = {
         { name = "Windurst Waters", alias = "Windurst Waters", points = {
-            "HP #1 (E). G-7 (North)",
-            "HP #2 (M). K-11 (North)",
+            "HP #1 (Exit). G-7 (North)",
+            "HP #2 (Mog). K-11 (North)",
             "HP #3. J-8 (South)",
             "HP #4. E-9 (North)",
         }},
         { name = "Windurst Walls", alias = "Windurst Walls", points = {
             "HP #1. F-7",
-            "HP #2 (M). C-12",
-            "HP #3 (A). I-11",
+            "HP #2 (Mog). C-12",
+            "HP #3 (AH). I-11",
         }},
         { name = "Port Windurst", alias = "Port Windurst", points = {
             "HP #1. C-7",
-            "HP #2 (E). B-4 (Shiva's Gate)",
-            "HP #3 (M). L-4",
+            "HP #2 (Exit). B-4 (Shiva's Gate)",
+            "HP #3 (Mog). L-4",
         }},
         { name = "Windurst Woods", alias = "Windurst Woods", points = {
             "HP #1. H-9",
-            "HP #2 (E). K-10",
-            "HP #3 (M). F-7",
-            "HP #4 (A). J-12",
+            "HP #2 (Exit). K-10",
+            "HP #3 (Mog). F-7",
+            "HP #4 (AH). J-12",
             "HP #5. G-13",
         }},
     }},
     { area = "Jeuno", zones = {
         { name = "Ru'Lude Gardens", alias = "Ru'Lude Gardens", points = {
             "HP #1. H-8",
-            "HP #2 (M). I-9",
-            "HP #3 (A). F-9",
+            "HP #2 (Mog). I-9",
+            "HP #3 (AH). F-9",
         }},
         { name = "Upper Jeuno", alias = "Upper Jeuno", points = {
-            "HP #1 (E). F-5",
-            "HP #2 (M). I-11",
-            "HP #3 (A). G-9 (Infirmary)",
+            "HP #1 (Exit). F-5",
+            "HP #2 (Mog). I-11",
+            "HP #3 (AH). G-9 (Infirmary)",
         }},
         { name = "Lower Jeuno", alias = "Lower Jeuno", points = {
-            "HP #1 (E). G-11",
-            "HP #2 (M). I-5",
+            "HP #1 (Exit). G-11",
+            "HP #2 (Mog). I-5",
         }},
         { name = "Port Jeuno", alias = "Port Jeuno", points = {
-            "HP #1 (E). J-8",
-            "HP #2 (M). F-8",
+            "HP #1 (Exit). J-8",
+            "HP #2 (Mog). F-8",
         }},
     }},
     { area = "CoP", zones = {
@@ -94,13 +94,13 @@ return {
             "HP #3. J-7 (upper floor)",
         }},
         { name = "Misareaux Coast", alias = "Misareaux Coast", points = {
-            "HP #1. G-5 (Near Undulating Confluence to Escha - Ru'Aun)",
+            "HP #1. G-5 (Undulating Confluence to Escha - Ru'Aun)",
         }},
         { name = "Riverne - Site B01", alias = "Riverne - Site #B01", points = {
-            "HP #1. E-8 (Near Monarch Linn)",
+            "HP #1. E-8 ( Monarch Linn)",
         }},
         { name = "Riverne - Site A01", alias = "Riverne - Site #A01", points = {
-            "HP #1. I-9 (Near Unstable Displacement for Ouryu Cometh)",
+            "HP #1. I-9 ( Unstable Displacement for Ouryu Cometh)",
         }},
         { name = "Newton Movalpolos", alias = "Newton Movalpolos", points = {
             "HP #1. M-9 (Entrance to Mine Shaft 2716)",
@@ -131,11 +131,11 @@ return {
         { name = "Aht Urhgan Whitegate", alias = "Aht Urhgan Whitegate", points = {
             "HP #1. H-9",
             "HP #2. L-9",
-            "HP #3 (A). F-6",
-            "HP #4 (M). F-10",
+            "HP #3 (AH). F-6",
+            "HP #4 (Mog). F-10",
         }},
         { name = "Bhaflau Thickets", alias = "Bhaflau Thickets", points = {
-            "HP #1. I-9 (Map 2, near Jade Sepulcher)",
+            "HP #1. I-9 (Map 2,  Jade Sepulcher)",
         }},
         { name = "Mount Zhayolm", alias = "Mount Zhayolm", points = {
             "HP #1. D-8",
@@ -203,7 +203,7 @@ return {
     }},
     { area = "Qufim", zones = {
         { name = "Qufim Island", alias = "Qufim Island", points = {
-            "HP #1. G-7 (Near Undulating Confluence to Escha - Zi'Tah)",
+            "HP #1. G-7 ( Undulating Confluence to Escha - Zi'Tah)",
         }},
         { name = "Upper Delkfutt's Tower", alias = "Upper Delkfutt's Tower", points = {
             "HP #1. F-9 (Map 3/Floor 12, entrance to Stellar Fulcrum)",
@@ -229,7 +229,7 @@ return {
         }},
         { name = "Norg", alias = "Norg", points = {
             "HP #1. H-9",
-            "HP #2 (A). G-7",
+            "HP #2 (AH). G-7",
         }},
         { name = "Den of Rancor", alias = "Den of Rancor", points = {
             "HP #1. E-4 (Map 2, entrance to Sacrificial Chamber)",
